@@ -24,13 +24,6 @@ def _make_client_error(code="AccessDeniedException"):
 # Patch AWS SDK and env var so the module can be imported in unit tests
 # ---------------------------------------------------------------------------
 
-def _make_mock_boto3():
-    """Return a minimal boto3 mock that satisfies module-level client() calls."""
-    mock = MagicMock()
-    mock.client.return_value = MagicMock()
-    return mock
-
-
 @patch.dict(os.environ, {"SNSARN": "arn:aws:sns:us-east-1:123456789012:test"})
 @patch("boto3.client", return_value=MagicMock())
 def _import_lambda(mock_client):
